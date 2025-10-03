@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc Nghiệm - Tiên Lượng Cuộc Đẻ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f7ff;
+            color: #1e3a8a;
+        }
+
+        .quiz-container {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            opacity: 0.08;
+            pointer-events: none;
+            transform: rotate(-15deg);
+            z-index: 1000;
+        }
+
+        .option-label {
+            display: block;
+            padding: 1rem;
+            border: 2px solid #dbeafe;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            margin-bottom: 0.75rem;
+        }
+
+        .option-label:hover {
+            background-color: #eff6ff;
+            border-color: #93c5fd;
+        }
+        
+        input[type="radio"]:checked + .option-label {
+            background-color: #dbeafe;
+            border-color: #3b82f6;
+            color: #1e40af;
+            font-weight: 600;
+        }
+        
+        /* Styles for results */
+        .correct-answer {
+            background-color: #dcfce7 !important; /* Green-100 */
+            border-color: #22c55e !important; /* Green-500 */
+        }
+        
+        .wrong-answer {
+            background-color: #fee2e2 !important; /* Red-100 */
+            border-color: #ef4444 !important; /* Red-500 */
+        }
+        
+        .explanation {
+            background-color: #f1f5f9;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-style: italic;
+            border-left: 4px solid #64748b;
+        }
+
+        .btn-primary {
+            background-color: #2563eb;
+            color: white;
+            transition: background-color 0.3s, transform 0.2s;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #64748b;
+        }
+
+        .btn-secondary:hover {
+            background-color: #475569;
+        }
+        
+        input[type="radio"] {
+            display: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="watermark">TEAMDRCAT</div>
+
+    <main class="w-full max-w-4xl">
+        <div class="quiz-container p-6 sm:p-10">
+            <header class="text-center mb-8">
+                <h1 class="text-3xl sm:text-4xl font-bold text-blue-800">
+                    <i class="fa-solid fa-stethoscope text-blue-500 mr-2"></i>
+                    ÔN TẬP CÙNG TEAMDRCAT
+                </h1>
+                <p class="text-blue-600 mt-2">Bài trắc nghiệm: Tiên Lượng Cuộc Đẻ</p>
+            </header>
+
+            <div id="quiz-content">
+                <!-- Questions will be loaded here by JavaScript -->
+            </div>
+
+            <div id="results-container" class="hidden text-center">
+                <h2 id="score-text" class="text-2xl font-bold mb-4"></h2>
+                <div id="review-content" class="text-left mt-8">
+                    <!-- Review questions will be loaded here -->
+                </div>
+            </div>
+
+            <div class="mt-8 flex justify-center">
+                <button id="submit-btn" class="btn-primary text-lg">Nộp bài</button>
+                <button id="redo-btn" class="btn-primary btn-secondary text-lg hidden">Làm lại</button>
+            </div>
+        </div>
+
+        <footer class="text-center mt-6">
+            <p class="font-bold text-blue-700">DỮ LIỆU ĐƯỢC BIÊN SOẠN VÀ TỔNG HỢP BỞI TEAMDRCAT</p>
+        </footer>
+    </main>
+
+    <script>
+        const quizData = [
+            {
+                question: "Tiên lượng cuộc đẻ tốt sẽ giúp sản phụ:",
+                options: ["Tránh được cuộc mổ đẻ", "Giảm bớt khó khăn và biến cố ở mức thấp nhất khi đẻ", "Tránh được can thiệp thủ thuật", "Tránh được dị dạng thai"],
+                answer: "Giảm bớt khó khăn và biến cố ở mức thấp nhất khi đẻ",
+                explanation: "Tiên lượng tốt giúp chuẩn bị và xử lý các tình huống, giảm thiểu rủi ro cho cả mẹ và bé trong quá trình sinh."
+            },
+            {
+                question: "Gọi là con so lớn tuổi khi mẹ:",
+                options: ["Trên 30 tuổi", "Trên 35 tuổi", "Trên 40 tuổi", "Trên 45 tuổi"],
+                answer: "Trên 35 tuổi",
+                explanation: "Theo y văn, sản phụ mang thai con so (con đầu lòng) từ 35 tuổi trở lên được xem là lớn tuổi và có thể có nhiều nguy cơ hơn."
+            },
+            {
+                question: "Lần đầu đã mổ đẻ thì tiên lượng đẻ lần sau:",
+                options: ["Bắt buộc phải mổ lại lấy thai", "Vẫn có thể cho đẻ tự nhiên đường dưới", "Bắt buộc phải đẻ chỉ huy băng oxytocin", "Nếu đẻ đường dưới thì phải can thiệp bằng Forceps"],
+                answer: "Nếu đẻ đường dưới thì phải can thiệp bằng Forceps",
+                explanation: "Đẻ thường ngả âm đạo sau mổ lấy thai có nguy cơ nứt vỡ tử cung, do đó cần có sự can thiệp để rút ngắn giai đoạn sổ thai, giảm áp lực cho tử cung."
+            },
+            {
+                question: "U xơ tử cung với thai nghén khi chuyển dạ có khả năng đẻ khó vì các nguyên nhân sau, NGOẠI TRỪ:",
+                options: ["Rối loạn cơn co tử cung.", "Ngôi thai bình chỉnh không tốt", "Chảy máu ở giai đoạn III", "Phải bóc rau nhân tạo"],
+                answer: "Phải bóc rau nhân tạo",
+                explanation: "Bóc rau nhân tạo là một thủ thuật, không phải là nguyên nhân trực tiếp gây đẻ khó do u xơ. Các nguyên nhân khác như rối loạn cơn co, ngôi thai bất thường đều có thể xảy ra."
+            },
+            {
+                question: "Gọi là bất cân xứng giữa thai – khung chậu khi:",
+                options: ["Trọng lượng thai > 3.500g", "Đường kính lọt của ngôi lớn hơn đường kính chéo của khung chậu", "Bề cao tử cung > 35cm", "Mẹ cao 1m45"],
+                answer: "Đường kính lọt của ngôi lớn hơn đường kính chéo của khung chậu",
+                explanation: "Đây là định nghĩa chính xác nhất về bất xứng đầu chậu, khi đầu thai không thể lọt qua được eo trên của khung chậu."
+            },
+            {
+                question: "Khi có nước ối lẫn phân xu trong chuyển dạ cần xử trí, NGOẠI TRỪ:",
+                options: ["Hồi sức thai, thở oxy", "Tìm nguyên nhân để xử trí", "Mổ lấy thai ngay", "Theo dõi diễn biến tim thai trên Monitoring"],
+                answer: "Mổ lấy thai ngay",
+                explanation: "Ối lẫn phân xu là dấu hiệu của suy thai, nhưng không phải lúc nào cũng cần mổ lấy thai ngay lập tức. Cần hồi sức thai, theo dõi và tìm nguyên nhân trước khi quyết định can thiệp."
+            },
+            {
+                question: "Biểu đồ chuyển dạ cần được sử dụng ở:",
+                options: ["Tất cả các cơ sở sản khoa", "Tuyến tỉnh", "Tuyến huyện – quận", "Tuyến xã"],
+                answer: "Tất cả các cơ sở sản khoa",
+                explanation: "Biểu đồ chuyển dạ là công cụ quan trọng để theo dõi và phát hiện sớm các bất thường, cần được áp dụng rộng rãi ở mọi tuyến y tế có đỡ đẻ."
+            },
+            {
+                question: "Thai phụ có tiền sử dò bàng quang âm đạo, tiên lượng cuộc đẻ khi thai đủ tháng:",
+                options: ["Phải can thiệp đẻ forcept", "Phải can thiệp đẻ giác hút", "Phải can thiệp mổ lấy thai", "Việc can thiệp khi đẻ phụ thuộc vào trọng lượng của thai"],
+                answer: "Phải can thiệp mổ lấy thai",
+                explanation: "Để tránh nguy cơ rách và làm tổn thương thêm đường dò cũ, mổ lấy thai chủ động là chỉ định an toàn nhất."
+            },
+            {
+                question: "Thai phụ có tiền sử mổ đẻ cũ 2 lần, tiên lượng lần đẻ này:",
+                options: ["Mổ lấy thai chủ động trước khi chuyển dạ", "Mổ lấy thai chủ động trong chuyển dạ", "Can thiệp đẻ forcept", "Can thiệp đẻ giác hút"],
+                answer: "Mổ lấy thai chủ động trước khi chuyển dạ",
+                explanation: "Với sẹo mổ cũ từ 2 lần trở lên, nguy cơ nứt vỡ tử cung rất cao. Mổ lấy thai chủ động khi thai đủ tháng và chưa có dấu hiệu chuyển dạ là phương pháp an toàn nhất."
+            },
+            {
+                question: "Thời gian chuyển dạ kéo dài có khả năng dẫn tới, NGOẠI TRỪ:",
+                options: ["Suy thai", "Ngôi bất thường", "Băng huyết sau đẻ", "Vỡ tử cung"],
+                answer: "Ngôi bất thường",
+                explanation: "Ngôi bất thường là nguyên nhân gây ra chuyển dạ kéo dài, chứ không phải là hậu quả."
+            },
+            {
+                question: "Trong chuyển dạ, tình trạng đầu ối được tiên lượng là tốt khi khám thấy:",
+                options: ["Ối dẹt", "Ối phồng", "Ối đã vỡ", "Màng ối dầy"],
+                answer: "Ối dẹt",
+                explanation: "Ối dẹt cho thấy đầu thai nhi đã áp sát vào cổ tử cung, giúp thúc đẩy quá trình xóa mở cổ tử cung thuận lợi."
+            },
+            {
+                question: "Trong chẩn đoán xác định chuyển dạ thật sự, hãy chọn một câu đúng nhất:",
+                options: ["Cơn co thưa ,yếu", "Cổ tử cung chưa xóa mở", "Nhịp tim thai 140 l/phút", "Đã thành lập đầu ối"],
+                answer: "Đã thành lập đầu ối",
+                explanation: "Sự thành lập đầu ối là dấu hiệu chắc chắn cho thấy cuộc chuyển dạ đã bắt đầu, do áp lực của cơn co tử cung đẩy ngôi thai xuống."
+            },
+            {
+                question: "Dây rau quấn cổ trong chuyển dạ có thể làm, NGOẠI TRỪ:",
+                options: ["Thai chết", "Thai suy", "Cản trở quá trình lọt, xuống của thai", "Rau bám chặt"],
+                answer: "Rau bám chặt",
+                explanation: "Dây rau quấn cổ không liên quan đến tình trạng rau bám chặt vào thành tử cung."
+            },
+            {
+                question: "Chỉ số Bishop giúp thầy thuốc:",
+                options: ["Lựa chọn phương pháp gây chuyển dạ và tiên lượng cuộc đẻ", "Tiên lượng tình trạng sơ sinh", "Tiên lượng tình trạng chảy máu sau đẻ", "Tiên lượng thời gian chuyển dạ."],
+                answer: "Lựa chọn phương pháp gây chuyển dạ và tiên lượng cuộc đẻ",
+                explanation: "Chỉ số Bishop đánh giá mức độ 'thuận lợi' của cổ tử cung để tiên lượng khả năng thành công của việc khởi phát chuyển dạ."
+            },
+            {
+                question: "Sự tiến triển của ngôi thai trong chuyển dạ phụ thuộc vào, NGOẠI TRỪ:",
+                options: ["Chất lượng cơn co tử cung", "Sự cân xứng đầu - khung chậu", "Sự dãn nở phần mềm", "Tuổi mẹ"],
+                answer: "Tuổi mẹ",
+                explanation: "Tuổi mẹ là một yếu tố nguy cơ chung, nhưng không phải là yếu tố trực tiếp ảnh hưởng đến sự tiến triển cơ học của ngôi thai trong lúc chuyển dạ."
+            },
+            {
+                question: "Thai phụ có tiền sử hiếm muộn, tiên lượng cuộc đẻ khi thai đủ tháng:",
+                options: ["Phải can thiệp đẻ forcept", "Phải can thiệp đẻ giác hút", "Phải can thiệp mổ lấy thai", "Việc can thiệp khi đẻ phụ thuộc vào diễn biến cuộc chuyển dạ"],
+                answer: "Việc can thiệp khi đẻ phụ thuộc vào diễn biến cuộc chuyển dạ",
+                explanation: "Tiền sử hiếm muộn là một yếu tố cần cân nhắc, nhưng quyết định can thiệp hay không vẫn phải dựa trên các yếu tố sản khoa thực tế trong quá trình chuyển dạ."
+            },
+            {
+                question: "Thai phụ đẻ con dạ nhiều lần, lần đẻ này nguy cơ nào là cao nhất:",
+                options: ["Đẻ forcept", "Đẻ giác hút", "Mổ lấy thai", "Băng huyết sau sinh"],
+                answer: "Băng huyết sau sinh",
+                explanation: "Đẻ nhiều lần làm tử cung bị nhão, khả năng co hồi sau sinh kém, dẫn đến nguy cơ cao bị đờ tử cung và băng huyết sau sinh."
+            },
+            {
+                question: "Chọn câu đúng về xử trí ngôi ngược đầu ngửa nguyên phát khi chuyển dạ:",
+                options: ["Mổ lấy thai chủ động", "Cắt nới tầng sinh môn khi sổ thai", "Chủ động forcept đâu hậu", "Chủ động đẻ giác hút đầu hậu"],
+                answer: "Mổ lấy thai chủ động",
+                explanation: "Ngôi ngược đầu ngửa nguyên phát là một tình trạng bất thường, đầu thai nhi không cúi tốt nên không thể lọt qua khung chậu. Mổ lấy thai là phương pháp an toàn nhất."
+            },
+            {
+                question: "Khi các yếu tố trong chuyển dạ là bình thường thì tiên lượng sự tiến triển của ngôi thai sẽ phụ thuộc chủ yếu vào:",
+                options: ["Trọng lượng của thai", "Sự dãn nở của cổ tử cung", "Chất lượng của cơn co tử cung", "Màng ối còn hay đã vỡ"],
+                answer: "Chất lượng của cơn co tử cung",
+                explanation: "Cơn co tử cung là động lực chính của cuộc chuyển dạ, quyết định đến việc xóa mở cổ tử cung và đẩy thai nhi xuống."
+            },
+            {
+                question: "Hãy chọn câu đúng nhất về dấu hiệu chuyển dạ giả:",
+                options: ["Cơn co thưa nhẹ không tiến triển hơn", "Cổ tử cung mở 3cm", "Cơn co tiến triển dần từ nhẹ đến mạnh và mau hơn", "Ra nhầy hồng"],
+                answer: "Cơn co thưa nhẹ không tiến triển hơn",
+                explanation: "Chuyển dạ giả (cơn co Braxton-Hicks) có đặc điểm là các cơn co không đều, không tăng dần về cường độ và tần số, không làm thay đổi cổ tử cung."
+            },
+            {
+                question: "Sản phụ 34 tuổi chuyển dạ lần 3, thai 40 tuần... tim thai dao động từ 100-170lần/phút không đều... Thái độ xử trí của thầy thuốc như sau:",
+                options: ["Bấm ối cho sản phụ rặn", "Cho đẻ chỉ huy", "Cho thuốc giảm co và theo dõi tiếp", "Chuyển mổ cấp cứu"],
+                answer: "Chuyển mổ cấp cứu",
+                explanation: "Tim thai dao động và không đều là dấu hiệu rõ ràng của suy thai cấp. Cần phải mổ cấp cứu để cứu thai nhi."
+            },
+            {
+                question: "Sản phụ 35 tuổi, chuyển dạ con so, thai 40 tuần đau bụng vật vã, cơn co 45 giây cách 2 phút... đầu cao. Hãy chọn cách xử trí đúng nhất:",
+                options: ["Chỉ định mổ lấy thai", "Theo dõi đẻ đường dưới", "Hồi sức thai", "Cho thuốc giảm co"],
+                answer: "Cho thuốc giảm co",
+                explanation: "Sản phụ có cơn co cường tính (quá mạnh và dồn dập) trong khi cổ tử cung chưa mở nhiều và đầu còn cao, có nguy cơ vỡ tử cung. Cần dùng thuốc giảm co trước."
+            },
+            {
+                question: "Thai đủ tháng là thai có tuổi thai từ 36 – 38 tuần.",
+                options: ["Đúng", "Sai"],
+                answer: "Sai",
+                explanation: "Thai đủ tháng được tính từ 38 tuần đến hết 41 tuần 6 ngày."
+            },
+            {
+                question: "Cuộc chuyển dạ bình thường của người con so là 8 – 20 giờ.",
+                options: ["Đúng", "Sai"],
+                answer: "Sai",
+                explanation: "Cuộc chuyển dạ trung bình của người con so kéo dài khoảng 16-24 giờ."
+            },
+            {
+                question: "Cuộc chuyển dạ bình thường của người con dạ là 8 – 12 giờ.",
+                options: ["Đúng", "Sai"],
+                answer: "Đúng",
+                explanation: "Cuộc chuyển dạ của người con dạ thường nhanh hơn, trung bình khoảng 8-12 giờ."
+            },
+            {
+                question: "Thời gian chuyển dạ trung bình một cuộc đẻ thường là 15 giờ.",
+                options: ["Đúng", "Sai"],
+                answer: "Đúng",
+                explanation: "Đây là con số trung bình, kết hợp giữa thời gian của con so và con dạ."
+            },
+            {
+                question: "Pha tiềm tàng kéo dài 8 giờ.",
+                options: ["Đúng", "Sai"],
+                answer: "Đúng",
+                explanation: "Pha tiềm tàng (cổ tử cung mở từ 0-3cm) trung bình kéo dài khoảng 8 giờ."
+            },
+            {
+                question: "Pha tích cực kéo dài trong khoảng thời gian là 7 giờ.",
+                options: ["Đúng", "Sai"],
+                answer: "Đúng",
+                explanation: "Pha tích cực (cổ tử cung mở từ 4-10cm) trung bình kéo dài khoảng 7 giờ, với tốc độ mở trung bình 1cm/giờ."
+            },
+            {
+                question: "Chỉ định bấm ối khi cổ tử cung mở hết.",
+                options: ["Đúng", "Sai"],
+                answer: "Sai",
+                explanation: "Có thể bấm ối sớm hơn để thúc đẩy cuộc chuyển dạ, thường là khi cổ tử cung đã vào pha hoạt động và mở từ 4-5cm trở lên."
+            },
+            {
+                question: "Cho sản phụ rặn khi cổ tử cung đã mở hết, đầu lọt thấp.",
+                options: ["Đúng", "Sai"],
+                answer: "Đúng",
+                explanation: "Đây là điều kiện lý tưởng để hướng dẫn sản phụ rặn đẻ, đảm bảo hiệu quả và an toàn."
+            },
+            {
+                question: "Cho sản phụ rặn khi cổ tử cung chưa mở hết.",
+                options: ["Đúng", "Sai"],
+                answer: "Sai",
+                explanation: "Rặn sớm khi cổ tử cung chưa mở hết có thể gây phù nề cổ tử cung, làm cuộc chuyển dạ khó khăn và kéo dài hơn."
+            },
+            {
+                question: "Nước ối lẫn phân xu là biểu hiện chuyển dạ bất thường.",
+                options: ["Đúng", "Sai"],
+                answer: "Đúng",
+                explanation: "Đây là một dấu hiệu cảnh báo tình trạng suy thai, cần được theo dõi và xử trí kịp thời."
+            },
+            {
+                question: "Những trường hợp sau có chỉ định mổ lấy thai chủ động, NGOẠI TRỪ:",
+                options: ["Sẹo mổ đẻ cũ hai lần", "Tiền sử vỡ tử cung ở lần đẻ trước", "Thai to", "Ngôi ngang"],
+                answer: "Thai to",
+                explanation: "Thai to là một chỉ định mổ lấy thai tương đối, có thể cân nhắc cho đẻ đường dưới nếu khung chậu của mẹ rộng và tiên lượng tốt. Các trường hợp còn lại là chỉ định tuyệt đối."
+            },
+            {
+                question: "Trong cuộc đẻ ngôi chỏm bình thường, một số yếu tố có thể làm cải thiện tiến trình sinh lý của cuộc chuyển dạ bao gồm:",
+                options: ["Bấm ối sớm", "Truyền Oxytocin có hệ thống", "Cắt tầng sinh môn có hệ thống", "Cả a, b, c đều sai"],
+                answer: "Cả a, b, c đều sai",
+                explanation: "Các thủ thuật trên là can thiệp y tế, không phải là yếu tố sinh lý tự nhiên. Chúng được chỉ định khi có bất thường, không phải để 'cải thiện tiến trình sinh lý'."
+            },
+            {
+                question: "Ưu nhược điểm của việc bấm ối sớm khi CTC mở < 6cm:",
+                options: ["Giảm thời gian chuyển dạ", "Giảm sự tiêu thụ ôxy", "Tăng nguy cơ làm rối loạn nhịp tim thai do đó làm tăng tỷ lệ mổ lấy thai", "Tất cả các câu trên đều đúng"],
+                answer: "Tất cả các câu trên đều đúng",
+                explanation: "Bấm ối sớm có cả ưu điểm (thúc đẩy chuyển dạ) và nhược điểm (nguy cơ suy thai do chèn ép dây rốn), do đó cần được cân nhắc kỹ lưỡng."
+            },
+            {
+                question: "Các yếu tố sau đều là nguy cơ gây đờ tử cung, NGOẠI TRỪ:",
+                options: ["Đa thai", "Chuyển dạ đẻ non", "Chuyển dạ kéo dài", "Tiền sản giật nặng"],
+                answer: "Chuyển dạ đẻ non",
+                explanation: "Đẻ non thường không liên quan đến đờ tử cung. Các yếu tố làm tử cung căng giãn quá mức (đa thai) hoặc co bóp mệt mỏi (chuyển dạ kéo dài) mới là nguy cơ chính."
+            },
+            {
+                question: "Hiệu quả khi có chỉ định bấm ối, bao gồm:",
+                options: ["Hiệu quả cơ học: giúp ngôi thai tỳ tốt nhất vào CTC", "Hiệu quả dược lý học: giải phóng prostaglandin nội sinh", "Thúc đẩy cuộc chuyển dạ tiến triển", "Tất cả các ý trên đều đúng"],
+                answer: "Tất cả các ý trên đều đúng",
+                explanation: "Bấm ối mang lại nhiều lợi ích khi được chỉ định đúng lúc, giúp cuộc chuyển dạ tiến triển nhanh hơn cả về mặt cơ học và sinh hóa."
+            },
+            {
+                question: "Sau đây là các chống chỉ định tuyệt đối của Oxytocin, NGOẠI TRỪ:",
+                options: ["Con dạ đẻ nhiều lần", "Bất cân xứng thai và khung chậu", "Khối u tiền đạo", "Ngôi bất thường"],
+                answer: "Con dạ đẻ nhiều lần",
+                explanation: "Đẻ nhiều lần là chống chỉ định tương đối, cần thận trọng khi dùng Oxytocin. Các trường hợp còn lại là chống chỉ định tuyệt đối vì có thể gây vỡ tử cung."
+            },
+            {
+                question: "Mổ cấp cứu lấy thai trong những trường hợp sau, NGOẠI TRỪ:",
+                options: ["Rau tiền đạo trung tâm ra máu nhiều", "Ối vỡ sớm, nước ối xanh", "Sa dây rau", "Suy thai"],
+                answer: "Ối vỡ sớm, nước ối xanh",
+                explanation: "Ối vỡ sớm, nước ối có màu xanh (lẫn phân su) cần theo dõi chặt chẽ và có thể mổ lấy thai nếu có dấu hiệu suy thai, nhưng không phải lúc nào cũng là chỉ định mổ cấp cứu ngay lập tức như các trường hợp còn lại."
+            }
+        ];
+
+        const quizContent = document.getElementById('quiz-content');
+        const resultsContainer = document.getElementById('results-container');
+        const scoreText = document.getElementById('score-text');
+        const reviewContent = document.getElementById('review-content');
+        const submitBtn = document.getElementById('submit-btn');
+        const redoBtn = document.getElementById('redo-btn');
+        let shuffledQuestions = [];
+        let userAnswers = {};
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function loadQuiz() {
+            shuffledQuestions = shuffleArray([...quizData]);
+            let quizHTML = '';
+            shuffledQuestions.forEach((q, index) => {
+                const optionsHTML = q.options.map((option, i) => `
+                    <div>
+                        <input type="radio" name="question${index}" id="q${index}o${i}" value="${option}">
+                        <label for="q${index}o${i}" class="option-label">${option}</label>
+                    </div>
+                `).join('');
+
+                quizHTML += `
+                    <div class="mb-8 question-block">
+                        <p class="font-semibold text-lg mb-4">${index + 1}. ${q.question}</p>
+                        ${optionsHTML}
+                    </div>
+                `;
+            });
+            quizContent.innerHTML = quizHTML;
+        }
+
+        function showResults() {
+            window.scrollTo(0, 0);
+            let score = 0;
+            
+            shuffledQuestions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+                const userAnswer = selectedOption ? selectedOption.value : null;
+                userAnswers[index] = userAnswer;
+                if (userAnswer === q.answer) {
+                    score++;
+                }
+            });
+
+            quizContent.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            submitBtn.classList.add('hidden');
+            redoBtn.classList.remove('hidden');
+
+            scoreText.innerHTML = `Bạn đã trả lời đúng <span class="text-3xl text-blue-600">${score}</span> trên <span class="text-3xl">${shuffledQuestions.length}</span> câu`;
+            
+            showReview();
+        }
+
+        function showReview() {
+            let reviewHTML = '<h3 class="text-xl font-bold mb-6 text-center border-b pb-2">Xem lại bài làm</h3>';
+            shuffledQuestions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                
+                const optionsHTML = q.options.map(option => {
+                    let classList = 'option-label';
+                    if (option === q.answer) {
+                        classList += ' correct-answer';
+                    } else if (option === userAnswer) {
+                        classList += ' wrong-answer';
+                    }
+                    
+                    return `<div class="${classList}">${option}</div>`;
+                }).join('');
+
+                reviewHTML += `
+                    <div class="mb-8">
+                        <p class="font-semibold text-lg mb-4">${index + 1}. ${q.question}</p>
+                        ${optionsHTML}
+                        ${q.explanation ? `<div class="explanation"><strong>Giải thích:</strong> ${q.explanation}</div>` : ''}
+                    </div>
+                `;
+            });
+            reviewContent.innerHTML = reviewHTML;
+        }
+
+        function resetQuiz() {
+            window.scrollTo(0, 0);
+            userAnswers = {};
+            resultsContainer.classList.add('hidden');
+            reviewContent.innerHTML = '';
+            quizContent.classList.remove('hidden');
+            redoBtn.classList.add('hidden');
+            submitBtn.classList.remove('hidden');
+            loadQuiz();
+        }
+        
+        submitBtn.addEventListener('click', showResults);
+        redoBtn.addEventListener('click', resetQuiz);
+
+        // Initial load
+        loadQuiz();
+    </script>
+</body>
+</html>
+
